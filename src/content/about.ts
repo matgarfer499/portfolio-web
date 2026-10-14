@@ -6,7 +6,6 @@ export interface GalleryPhoto extends ImageAsset {
   readonly tall?: boolean;
 }
 
-// photos/excluded-photo.webp is never shipped or referenced (owner decision).
 export const about = {
   paragraphs: [
     {
