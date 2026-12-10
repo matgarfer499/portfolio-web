@@ -19,7 +19,3 @@ What matters when reviewing this repo. Reviewers read this before reporting.
 ## Ignore
 
 - `pnpm-lock.yaml`, `next-env.d.ts`, `tsconfig.tsbuildinfo`, `test-results/`, `playwright-report/`, `public/` binaries, `shots/`
-
-## Risky paths
-
-Listed in `.github/risk-paths`. A PR touching them merges only with Matías's `human-ok` label.
