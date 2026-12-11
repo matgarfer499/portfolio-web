@@ -32,7 +32,6 @@ Run in this order: `pnpm format:check` · `pnpm lint` · `pnpm typecheck` · `pn
 - Conventional Commits, scopes: shell, hero, records, log, about, projects, contact, trophies, cv,
   design, content, i18n, seo, config, ci, deps, docs. Husky + lint-staged run on commit; never bypass.
 - `.claude/`, `CLAUDE.md`, `AGENTS.md` are committed; `docs/redesign/` stays local (gitignored).
-- Never ship or reference `photos/mylove.webp`.
 
 ## Summary instructions
 
