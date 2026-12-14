@@ -1,6 +1,6 @@
 // QA matrix screenshots (portfolio-review references/qa.md). Run against a running server:
 //   node scripts/qa-shots.mjs /styleguide --label=p1 [--base=http://localhost:3000]
-//   [--widths=360,1280] [--themes=light,dark] [--locales=en,es] [--viewport] (default full page)
+//   [--widths=360,1280] [--themes=dark] [--locales=en] [--viewport] (default full page)
 import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,8 +14,8 @@ const list = (name, fallback) => opt(name, fallback).split(',').filter(Boolean);
 const BASE = opt('base', 'http://localhost:3000');
 const LABEL = opt('label', 'adhoc');
 const WIDTHS = list('widths', '360,390,768,1024,1280,1440,1920,2560,3840').map(Number);
-const THEMES = list('themes', 'light,dark');
-const LOCALES = list('locales', 'en,es');
+const THEMES = list('themes', 'dark');
+const LOCALES = list('locales', 'en');
 const FULL = !args.includes('--viewport');
 const OUT = resolve('shots', LABEL);
 const slug = route.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home';

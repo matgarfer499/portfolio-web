@@ -179,4 +179,4 @@ Don't
 
 Read this file first, then `docs/architecture.md`. Style only with the tokens mapped in
 `src/app/globals.css`, in `Name.variants.ts` files with CVA. The `pr-board-design` skill holds the
-catalogue and the bans; `design-taste-frontend` rules apply as guardrails, this file wins on values.
+catalogue and the bans; `taste-skill:design-taste-frontend` rules apply as guardrails, this file wins on values.

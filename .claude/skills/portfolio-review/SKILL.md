@@ -6,7 +6,7 @@ description: Use when reviewing, QA-ing, auditing or "passing a review over" a p
 # Portfolio review + QA
 
 Two halves that need each other: read the code against the project's written rules, then use the
-built site until every touched screen has been seen at every size, theme and language. Fix only
+built site until every touched screen has been seen at every size (the site is dark-only and English-only). Fix only
 when the task says so (the v4 loop does: fix every confirmed finding, rerun until clean).
 
 ## 0. Scope
@@ -40,13 +40,12 @@ shift from images/fonts.
 
 ## 3. Simplification pass
 
-Dispatch the `code-simplifier:code-simplifier` agent on the changed files in **report-only** mode
-and merge its output with your own pass (`references/checklist.md` § Simplification). Each
+Go over the changed files for simpler versions (`references/checklist.md` § Simplification). Each
 simplification is a finding with the concrete smaller version.
 
 ## 4. QA
 
-Follow `references/qa.md`: production build, the QA matrix (9 widths × light/dark × en/es) with
+Follow `references/qa.md`: production build, the QA matrix (9 widths) with
 screenshots you actually look at, keyboard walk, reduced motion, no-JS, e2e (+ axe). Run the
 `web-design-guidelines` skill on the changed UI files; DESIGN.md wins on visual values.
 
@@ -61,7 +60,7 @@ Write it to `docs/redesign/v4/reviews/pN.md` (Spanish prose for the owner, findi
 ## Gates — format · lint · typecheck · test · build · pattern-scan · first-load JS
 ## Findings — ### Critical / ### Important / ### Minor: path:line — what — failure — fix
 ## Simplification — path:line — current → simpler (why equivalent)
-## QA matrix — screen × width × theme × locale: ✓ / ✗ / not reached (why), screenshot paths
+## QA matrix — screen × width: ✓ / ✗ / not reached (why), screenshot paths
 ## Not covered — what could not be checked, and why (→ verify/pN.md)
 ```
 

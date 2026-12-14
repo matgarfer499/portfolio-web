@@ -29,8 +29,8 @@ PID (`ss -ltnp | grep :3000`), never `pkill -f next` (it can kill the calling sh
 
 ## 3. The QA matrix
 
-Widths: **360, 390, 768, 1024, 1280, 1440, 1920, 2560, 3840** × **light / dark** × **en / es** =
-36 cells per screen. `node scripts/qa-shots.mjs <route> [--widths=…] [--themes=…] [--locales=…]`
+Widths: **360, 390, 768, 1024, 1280, 1440, 1920, 2560, 3840**, dark and English only (the site has
+no other theme or locale). `node scripts/qa-shots.mjs <route> [--widths=…] [--themes=…] [--locales=…]`
 walks the page a screen at a time (so below-the-fold motion plays and settles), then writes
 full-page PNGs to `shots/<phase>/<route>-<locale>-<theme>-<width>.png` (gitignored) and
 prints, per cell, `scrollWidth > clientWidth` (horizontal scroll) and console errors.
@@ -41,7 +41,7 @@ counter overflowed the ES header at 1100–1180 while every matrix cell was clea
 
 Look at the screenshots: a script that ran is not QA. Per cell check: no horizontal scroll, nothing
 clipped or overlapping, giant type within the container, the composition at ≥1920 is the 1440 one
-scaled (not a narrow column), dark theme has no light-only leftovers, Spanish strings fit (longer).
+scaled (not a narrow column).
 
 ## 4. Beyond screenshots
 
@@ -52,7 +52,7 @@ scaled (not a narrow column), dark theme has no light-only leftovers, Spanish st
 - **No JS**: `javaScriptEnabled: false` context → every section's content is visible.
 - **Touch**: 390 with `hasTouch: true, isMobile: true` → menu, disclosures, lightbox usable,
   targets ≥ 44 px.
-- **e2e**: `pnpm test:e2e` (both locales + axe). Zero axe violations.
+- **e2e**: `pnpm test:e2e` (+ axe). Zero axe violations.
 - **Lighthouse**: `CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")`
   plus the `LD_LIBRARY_PATH` above, then `npx lighthouse <url> [--preset=desktop] --chrome-flags="--headless=new
 --no-sandbox" --output=json` from inside `$SCRATCH` (`cd` there first: under WSL chrome-launcher creates `C:\Users\…\lighthouse.*`
